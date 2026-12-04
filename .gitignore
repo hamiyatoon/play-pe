@@ -1,0 +1,6 @@
+# 원본 PDF 및 로컬 보조 파일 제외 (단일 index.html만 GitHub에 업로드)
+*.pdf
+games-data.js
+gas-index.html
+.DS_Store
+Thumbs.db
