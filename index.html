@@ -350,6 +350,7 @@
 
     .toolbar-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
@@ -368,6 +369,25 @@
     .btn-reset-inline:hover {
       background: var(--bg-muted);
       color: var(--text-primary);
+    }
+
+    .btn-share-inline {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-share-inline:hover,
+    .btn-share-inline.is-copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .view-switcher {
@@ -687,6 +707,37 @@
       cursor: default;
     }
 
+    .btn-secondary.is-copied {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .toast-notice {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 1200;
+      transform: translate(-50%, 10px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--text-primary);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast-notice.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     .page-footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -933,6 +984,10 @@
       }
 
       /* When an activity detail is open, print ONLY that activity on a single A4 page */
+      .toast-notice {
+        display: none !important;
+      }
+
       body.has-active-detail .app-shell,
       body.has-active-detail .modal-backdrop {
         display: none !important;
@@ -1154,6 +1209,7 @@
         <span class="active-filter-summary" id="active-filter-summary"></span>
       </div>
       <div class="toolbar-actions">
+        <button type="button" id="copy-filter-link-btn" class="btn-share-inline" hidden>조건 링크 복사</button>
         <button type="button" id="reset-all-btn" class="btn-reset-inline" hidden>필터 초기화</button>
         <div class="view-switcher" role="group" aria-label="목록 보기 방식">
           <button type="button" class="view-btn is-active" data-view="card" aria-pressed="true">카드 보기</button>
@@ -1186,6 +1242,7 @@
           <span id="modal-place-badge"></span>
         </div>
         <div class="modal-header-actions">
+          <button type="button" class="btn-secondary" id="modal-copy-link-btn">링크 복사</button>
           <button type="button" class="btn-primary" id="modal-print-btn">A4 인쇄</button>
           <button type="button" class="btn-secondary" id="modal-close-btn">닫기</button>
         </div>
@@ -1198,6 +1255,7 @@
           <button type="button" class="btn-secondary" id="modal-next-btn">다음 활동</button>
         </div>
         <div class="modal-footer-actions">
+          <button type="button" class="btn-secondary" id="modal-copy-link-btn-bottom">링크 복사</button>
           <button type="button" class="btn-primary" id="modal-print-btn-bottom">A4 인쇄</button>
           <button type="button" class="btn-secondary" id="modal-close-btn-bottom">닫기</button>
         </div>
@@ -1207,6 +1265,9 @@
 
   <!-- Dedicated A4 Single-Page Print Area -->
   <article class="print-sheet" id="print-sheet" aria-hidden="true"></article>
+
+  <!-- Toast Feedback -->
+  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite"></div>
 
   <script>
 /**
@@ -2669,6 +2730,7 @@ window.GAMES_DATA = [
       const viewBtns = document.querySelectorAll('.view-btn');
       const resultCountEl = document.getElementById('result-count');
       const activeFilterSummaryEl = document.getElementById('active-filter-summary');
+      const copyFilterLinkBtn = document.getElementById('copy-filter-link-btn');
       const resetAllBtn = document.getElementById('reset-all-btn');
       const catalogContainerEl = document.getElementById('catalog-container');
 
@@ -2679,11 +2741,171 @@ window.GAMES_DATA = [
       const modalPositionTextEl = document.getElementById('modal-position-text');
       const modalPrevBtn = document.getElementById('modal-prev-btn');
       const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalCopyLinkBtn = document.getElementById('modal-copy-link-btn');
+      const modalCopyLinkBtnBottom = document.getElementById('modal-copy-link-btn-bottom');
       const modalPrintBtn = document.getElementById('modal-print-btn');
       const modalPrintBtnBottom = document.getElementById('modal-print-btn-bottom');
       const modalCloseBtn = document.getElementById('modal-close-btn');
       const modalCloseBtnBottom = document.getElementById('modal-close-btn-bottom');
       const printSheetEl = document.getElementById('print-sheet');
+      const toastNoticeEl = document.getElementById('toast-notice');
+
+      const BASE_TITLE = document.title;
+      let toastTimer = null;
+
+      function getCleanBaseUrl() {
+        return window.location.href.split('#')[0].split('?')[0];
+      }
+
+      function buildShareUrl(options) {
+        const opts = options || {};
+        const base = getCleanBaseUrl();
+        const params = new URLSearchParams();
+
+        if (opts.gameOnlyId) {
+          params.set('game', opts.gameOnlyId);
+          return base + '?' + params.toString();
+        }
+
+        if (state.place !== '전체') {
+          params.set('place', state.place);
+        }
+        if (state.selectedEquipment.size > 0) {
+          params.set('equip', Array.from(state.selectedEquipment).join(','));
+          if (state.equipmentMode === 'and') {
+            params.set('mode', 'and');
+          }
+        }
+        if (state.keyword.trim()) {
+          params.set('q', state.keyword.trim());
+        }
+        if (state.viewMode === 'table') {
+          params.set('view', 'table');
+        }
+        if (opts.includeGame && state.activeGameId) {
+          params.set('game', state.activeGameId);
+        }
+
+        const query = params.toString();
+        return query ? base + '?' + query : base;
+      }
+
+      function syncUrlToState() {
+        try {
+          if (!window.history || typeof window.history.replaceState !== 'function') return;
+          const nextUrl = buildShareUrl({ includeGame: true });
+          window.history.replaceState(null, '', nextUrl);
+        } catch (err) {
+          // Ignore restricted history API contexts (e.g. sandboxed iframes)
+        }
+      }
+
+      function syncModeAndViewButtons() {
+        matchModeBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-mode') === state.equipmentMode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        viewBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-view') === state.viewMode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function applyStateFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+
+        const placeParam = params.get('place');
+        state.place = placeParam && PLACE_LIST.includes(placeParam) ? placeParam : '전체';
+
+        state.selectedEquipment.clear();
+        const equipParam = params.get('equip');
+        if (equipParam) {
+          equipParam.split(',').forEach(function (raw) {
+            const item = raw.trim();
+            if (item && EQUIPMENT_LIST.includes(item)) {
+              state.selectedEquipment.add(item);
+            }
+          });
+        }
+
+        state.equipmentMode = params.get('mode') === 'and' ? 'and' : 'or';
+        state.keyword = params.get('q') || '';
+        searchInputEl.value = state.keyword;
+        state.viewMode = params.get('view') === 'table' ? 'table' : 'card';
+
+        syncModeAndViewButtons();
+        return params.get('game');
+      }
+
+      function showToast(message) {
+        if (!toastNoticeEl) return;
+        toastNoticeEl.textContent = message;
+        toastNoticeEl.classList.add('is-visible');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          toastNoticeEl.classList.remove('is-visible');
+        }, 2200);
+      }
+
+      function flashCopiedButton(btn) {
+        if (!btn) return;
+        if (!btn.dataset.defaultLabel) {
+          btn.dataset.defaultLabel = btn.textContent;
+        }
+        if (btn._copyTimer) {
+          clearTimeout(btn._copyTimer);
+        }
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('is-copied');
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = btn.dataset.defaultLabel;
+          btn.classList.remove('is-copied');
+        }, 1600);
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () {
+            return true;
+          }).catch(function () {
+            return fallbackCopyText(text);
+          });
+        }
+        return Promise.resolve(fallbackCopyText(text));
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function handleCopyLink(url, triggerBtn, successMessage) {
+        copyTextToClipboard(url).then(function (ok) {
+          if (ok) {
+            flashCopiedButton(triggerBtn);
+            showToast(successMessage);
+          } else {
+            window.prompt('아래 링크를 복사해 공유해 주세요.', url);
+          }
+        });
+      }
 
       function escapeHtml(value) {
         return String(value)
@@ -2862,7 +3084,9 @@ window.GAMES_DATA = [
 
         resultCountEl.textContent = '검색 결과 ' + state.filteredGames.length + '개';
         activeFilterSummaryEl.textContent = parts.length > 0 ? '적용 조건 — ' + parts.join(' / ') : '전체 활동을 표시하고 있습니다.';
-        resetAllBtn.hidden = !hasActiveFilters();
+        const filtersActive = hasActiveFilters();
+        copyFilterLinkBtn.hidden = !filtersActive;
+        resetAllBtn.hidden = !filtersActive;
         clearSearchBtn.disabled = state.keyword.length === 0;
       }
 
@@ -2949,6 +3173,7 @@ window.GAMES_DATA = [
       function renderCatalog() {
         state.filteredGames = GAMES_DATA.filter(matchesFilters);
         updateFilterSummary();
+        syncUrlToState();
 
         if (state.filteredGames.length === 0) {
           renderEmptyState();
@@ -3092,6 +3317,8 @@ window.GAMES_DATA = [
         modalBackdropEl.setAttribute('aria-hidden', 'false');
         document.body.classList.add('has-active-detail');
         document.body.style.overflow = 'hidden';
+        document.title = game.title + ' — ' + BASE_TITLE;
+        syncUrlToState();
         modalBodyEl.scrollTop = 0;
         modalCloseBtn.focus();
       }
@@ -3102,6 +3329,8 @@ window.GAMES_DATA = [
         document.body.classList.remove('has-active-detail');
         document.body.style.overflow = '';
         state.activeGameId = null;
+        document.title = BASE_TITLE;
+        syncUrlToState();
 
         if (state.lastTriggerEl && typeof state.lastTriggerEl.focus === 'function') {
           state.lastTriggerEl.focus();
@@ -3121,6 +3350,8 @@ window.GAMES_DATA = [
 
         state.activeGameId = target.id;
         renderDetailModal(target);
+        document.title = target.title + ' — ' + BASE_TITLE;
+        syncUrlToState();
         modalBodyEl.scrollTop = 0;
       }
 
@@ -3196,6 +3427,11 @@ window.GAMES_DATA = [
         });
       });
 
+      copyFilterLinkBtn.addEventListener('click', function () {
+        const url = buildShareUrl({ includeGame: false });
+        handleCopyLink(url, copyFilterLinkBtn, '현재 검색·필터 조건 링크를 복사했습니다.');
+      });
+
       resetAllBtn.addEventListener('click', resetAllFilters);
 
       catalogContainerEl.addEventListener('click', function (event) {
@@ -3217,6 +3453,22 @@ window.GAMES_DATA = [
         openDetailModal(target.getAttribute('data-game-id'), target);
       });
 
+      function triggerCopyGameLink(btn) {
+        if (!state.activeGameId) return;
+        const game = GAMES_DATA.find(function (item) {
+          return item.id === state.activeGameId;
+        });
+        const url = buildShareUrl({ gameOnlyId: state.activeGameId });
+        const label = game ? '"' + game.title + '" 링크를 복사했습니다.' : '활동 링크를 복사했습니다.';
+        handleCopyLink(url, btn, label);
+      }
+
+      modalCopyLinkBtn.addEventListener('click', function () {
+        triggerCopyGameLink(modalCopyLinkBtn);
+      });
+      modalCopyLinkBtnBottom.addEventListener('click', function () {
+        triggerCopyGameLink(modalCopyLinkBtnBottom);
+      });
       modalCloseBtn.addEventListener('click', closeDetailModal);
       modalCloseBtnBottom.addEventListener('click', closeDetailModal);
       modalPrintBtn.addEventListener('click', triggerPrint);
@@ -3246,9 +3498,31 @@ window.GAMES_DATA = [
       });
 
       // Initialize
+      const initialGameId = applyStateFromUrl();
       totalCountEl.textContent = String(GAMES_DATA.length);
       buildFilterButtons();
       renderCatalog();
+      if (initialGameId) {
+        const matchedGame = GAMES_DATA.find(function (item) {
+          return item.id === initialGameId;
+        });
+        if (matchedGame) {
+          openDetailModal(matchedGame.id, null);
+        } else {
+          syncUrlToState();
+        }
+      }
+
+      window.addEventListener('popstate', function () {
+        const targetGameId = applyStateFromUrl();
+        buildFilterButtons();
+        renderCatalog();
+        if (targetGameId && GAMES_DATA.some(function (item) { return item.id === targetGameId; })) {
+          openDetailModal(targetGameId, null);
+        } else if (state.activeGameId) {
+          closeDetailModal();
+        }
+      });
     })();
   </script>
 </body>
