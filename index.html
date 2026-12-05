@@ -65,6 +65,94 @@
       --shadow-modal: 0 18px 40px rgba(15, 23, 42, 0.22);
     }
 
+    /* Theme Presets */
+    html[data-theme="warm"] {
+      --bg-page: #f6f1e7;
+      --bg-surface: #fffdf9;
+      --bg-subtle: #f9f5ec;
+      --bg-muted: #efe8da;
+      --border-color: #ddd2be;
+      --border-strong: #c2b298;
+      --text-primary: #272017;
+      --text-secondary: #564a3a;
+      --text-muted: #786a56;
+      --accent: #7a4920;
+      --accent-hover: #5e3717;
+      --accent-soft: #f5eadf;
+      --accent-border: #cfa986;
+    }
+
+    html[data-theme="contrast"] {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f4f6;
+      --bg-muted: #e5e7eb;
+      --border-color: #374151;
+      --border-strong: #111827;
+      --text-primary: #000000;
+      --text-secondary: #111827;
+      --text-muted: #374151;
+      --accent: #0b3d91;
+      --accent-hover: #072a66;
+      --accent-soft: #e6efff;
+      --accent-border: #0b3d91;
+      --danger-border: #991b1b;
+      --danger-bg: #fef2f2;
+    }
+
+    html[data-theme="chalkboard"] {
+      --bg-page: #13211b;
+      --bg-surface: #1b2e26;
+      --bg-subtle: #22382e;
+      --bg-muted: #294338;
+      --border-color: #355447;
+      --border-strong: #4c7463;
+      --text-primary: #eef6f1;
+      --text-secondary: #c9ddd3;
+      --text-muted: #98b5a7;
+      --accent: #6ee7b7;
+      --accent-hover: #34d399;
+      --accent-soft: #1d3f33;
+      --accent-border: #4ea885;
+      --place-class-bg: #1e3b2e;
+      --place-class-text: #a7f3d0;
+      --place-class-border: #3b7a5e;
+      --place-gym-bg: #1d3247;
+      --place-gym-text: #bae6fd;
+      --place-gym-border: #3c6991;
+      --place-field-bg: #3d2c1e;
+      --place-field-text: #fed7aa;
+      --place-field-border: #8a623c;
+      --place-both-bg: #36301d;
+      --place-both-text: #fde68a;
+      --place-both-border: #82713a;
+      --danger-border: #9e4747;
+      --danger-bg: #352124;
+      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+      --shadow-modal: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="chalkboard"] .filter-btn.is-active,
+    html[data-theme="chalkboard"] .btn-primary,
+    html[data-theme="chalkboard"] .btn-share-inline:hover,
+    html[data-theme="chalkboard"] .btn-share-inline.is-copied,
+    html[data-theme="chalkboard"] .btn-table-open:hover,
+    html[data-theme="chalkboard"] .view-btn.is-active,
+    html[data-theme="chalkboard"] .theme-btn.is-active,
+    html[data-theme="chalkboard"] .toast-notice {
+      color: #0f1d17;
+    }
+
+    html[data-theme="chalkboard"] .view-btn.is-active,
+    html[data-theme="chalkboard"] .toast-notice {
+      background: #6ee7b7;
+    }
+
+    html[data-theme="chalkboard"] .catalog-table tbody tr:hover {
+      background-color: #243c32;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -160,6 +248,197 @@
 
     .header-meta strong {
       color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .theme-btn {
+      height: 36px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .theme-btn + .theme-btn {
+      border-left: 1px solid var(--border-color);
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .theme-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Today's Recommendation & Random Pick Banner */
+    .today-pick-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 18px;
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .today-pick-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .today-pick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .today-pick-label {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .today-pick-date {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .today-pick-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .today-pick-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .today-pick-summary {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .today-pick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-random-inline {
+      height: 36px;
+      padding: 0 13px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-random-inline:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-random-inline:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    html[data-theme="chalkboard"] .btn-random-inline {
+      color: #0f1d17;
+    }
+
+    /* Random Roulette Overlay */
+    .roulette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1150;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .roulette-overlay.is-open {
+      display: flex;
+    }
+
+    .roulette-box {
+      width: 100%;
+      max-width: 460px;
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-modal);
+      text-align: center;
+    }
+
+    .roulette-eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .roulette-name {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text-primary);
+      min-height: 2.25rem;
+    }
+
+    .roulette-place {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
     /* Filter Panel */
@@ -912,6 +1191,145 @@
       padding: 0 4px;
     }
 
+    /* Presentation Mode (Classroom TV / Electronic Whiteboard) */
+    .present-size-group {
+      display: none;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .present-size-btn {
+      height: 38px;
+      padding: 0 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .present-size-btn + .present-size-btn {
+      border-left: 1px solid var(--border-color);
+    }
+
+    .present-size-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .present-size-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .modal-backdrop.is-presenting {
+      padding: 0;
+      background: var(--bg-surface);
+    }
+
+    .modal-backdrop.is-presenting .modal-dialog {
+      max-width: 100%;
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .modal-backdrop.is-presenting .present-size-group {
+      display: inline-flex;
+    }
+
+    .modal-backdrop.is-presenting .modal-header {
+      padding: 20px 36px;
+      border-bottom-width: 2px;
+    }
+
+    .modal-backdrop.is-presenting .modal-body {
+      padding: 28px 40px 36px;
+      font-size: var(--present-font-size, 1.38rem);
+      line-height: 1.72;
+    }
+
+    .modal-backdrop.is-presenting .modal-title {
+      font-size: calc(var(--present-font-size, 1.38rem) * 1.65);
+    }
+
+    .modal-backdrop.is-presenting .place-badge {
+      font-size: calc(var(--present-font-size, 1.38rem) * 0.78);
+      padding: 4px 14px;
+    }
+
+    .modal-backdrop.is-presenting .modal-summary {
+      font-size: calc(var(--present-font-size, 1.38rem) * 0.98);
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      border-left-width: 5px;
+    }
+
+    .modal-backdrop.is-presenting .detail-table th {
+      width: 175px;
+      font-size: calc(var(--present-font-size, 1.38rem) * 0.92);
+      padding: 18px 20px;
+    }
+
+    .modal-backdrop.is-presenting .detail-table td {
+      font-size: var(--present-font-size, 1.38rem);
+      padding: 18px 22px;
+    }
+
+    .modal-backdrop.is-presenting .equip-tag {
+      font-size: calc(var(--present-font-size, 1.38rem) * 0.78);
+      padding: 4px 12px;
+    }
+
+    .modal-backdrop.is-presenting .detail-list {
+      padding-left: 1.45em;
+    }
+
+    .modal-backdrop.is-presenting .detail-list li {
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .modal-backdrop.is-presenting .detail-list li:hover {
+      background: var(--bg-subtle);
+    }
+
+    .modal-backdrop.is-presenting .detail-list li.is-step-focused {
+      background: var(--accent-soft);
+      box-shadow: inset 4px 0 0 var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-backdrop.is-presenting .modal-footer {
+      padding: 14px 36px;
+    }
+
+    .present-hint-bar {
+      display: none;
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop.is-presenting .present-hint-bar {
+      display: block;
+    }
+
+    .btn-present-active {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      font-weight: 700;
+    }
+
     /* Dedicated A4 Print Sheet (hidden on screen) */
     .print-sheet {
       display: none;
@@ -963,6 +1381,22 @@
       .detail-table td {
         padding: 10px;
       }
+
+      .modal-backdrop.is-presenting .modal-header,
+      .modal-backdrop.is-presenting .modal-body,
+      .modal-backdrop.is-presenting .modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .modal-backdrop.is-presenting .detail-table th {
+        width: 112px;
+        padding: 12px 10px;
+      }
+
+      .modal-backdrop.is-presenting .detail-table td {
+        padding: 12px 10px;
+      }
     }
 
     /* Print Styles: A4 Single-Page Clean Layout */
@@ -984,7 +1418,10 @@
       }
 
       /* When an activity detail is open, print ONLY that activity on a single A4 page */
-      .toast-notice {
+      .toast-notice,
+      .roulette-overlay,
+      .today-pick-banner,
+      .theme-switcher {
         display: none !important;
       }
 
@@ -1163,10 +1600,36 @@
         <h1 class="page-title">교실·체육관·운동장 놀이체육 카탈로그</h1>
         <p class="page-subtitle">장소와 교구 조건으로 활동을 검색하고, 클릭해 상세 안내표 확인 및 A4 한 장 인쇄를 할 수 있습니다.</p>
       </div>
-      <div class="header-meta" aria-live="polite">
-        등록 활동 <strong id="total-count">0</strong>개
+      <div class="header-right">
+        <div class="theme-switcher" role="group" aria-label="화면 테마 선택">
+          <button type="button" class="theme-btn is-active" data-theme="default" aria-pressed="true">기본</button>
+          <button type="button" class="theme-btn" data-theme="warm" aria-pressed="false">베이지</button>
+          <button type="button" class="theme-btn" data-theme="contrast" aria-pressed="false">고대비</button>
+          <button type="button" class="theme-btn" data-theme="chalkboard" aria-pressed="false">칠판</button>
+        </div>
+        <div class="header-meta" aria-live="polite">
+          등록 활동 <strong id="total-count">0</strong>개
+        </div>
       </div>
     </header>
+
+    <section class="today-pick-banner" id="today-pick-banner" aria-label="오늘의 추천 놀이">
+      <div class="today-pick-main">
+        <div class="today-pick-meta">
+          <span class="today-pick-label">오늘의 추천 놀이</span>
+          <span class="today-pick-date" id="today-pick-date"></span>
+        </div>
+        <div class="today-pick-title-row">
+          <h2 class="today-pick-title" id="today-pick-title">활동을 불러오는 중...</h2>
+          <span id="today-pick-place"></span>
+        </div>
+        <p class="today-pick-summary" id="today-pick-summary"></p>
+      </div>
+      <div class="today-pick-actions">
+        <button type="button" class="btn-primary" id="today-pick-open-btn">바로 보기</button>
+        <button type="button" class="btn-secondary" id="today-pick-random-btn">랜덤 뽑기</button>
+      </div>
+    </section>
 
     <section class="filter-panel" aria-label="놀이체육 검색 및 필터">
       <div class="filter-row">
@@ -1209,6 +1672,7 @@
         <span class="active-filter-summary" id="active-filter-summary"></span>
       </div>
       <div class="toolbar-actions">
+        <button type="button" id="random-pick-btn" class="btn-random-inline">랜덤 뽑기</button>
         <button type="button" id="copy-filter-link-btn" class="btn-share-inline" hidden>조건 링크 복사</button>
         <button type="button" id="reset-all-btn" class="btn-reset-inline" hidden>필터 초기화</button>
         <div class="view-switcher" role="group" aria-label="목록 보기 방식">
@@ -1242,6 +1706,12 @@
           <span id="modal-place-badge"></span>
         </div>
         <div class="modal-header-actions">
+          <div class="present-size-group" role="group" aria-label="발표 모드 글자 크기">
+            <button type="button" class="present-size-btn" id="present-size-down-btn" title="글자 작게">A-</button>
+            <button type="button" class="present-size-btn" id="present-size-up-btn" title="글자 크게">A+</button>
+            <button type="button" class="present-size-btn" id="present-fullscreen-btn" title="전체화면 전환">전체화면</button>
+          </div>
+          <button type="button" class="btn-secondary" id="modal-present-btn" aria-pressed="false">발표 모드</button>
           <button type="button" class="btn-secondary" id="modal-copy-link-btn">링크 복사</button>
           <button type="button" class="btn-primary" id="modal-print-btn">A4 인쇄</button>
           <button type="button" class="btn-secondary" id="modal-close-btn">닫기</button>
@@ -1268,6 +1738,15 @@
 
   <!-- Toast Feedback -->
   <div class="toast-notice" id="toast-notice" role="status" aria-live="polite"></div>
+
+  <!-- Random Pick Roulette Overlay -->
+  <div class="roulette-overlay" id="roulette-overlay" role="status" aria-live="polite" aria-hidden="true">
+    <div class="roulette-box">
+      <p class="roulette-eyebrow" id="roulette-eyebrow">조건에 맞는 놀이 고르는 중...</p>
+      <p class="roulette-name" id="roulette-name"></p>
+      <p class="roulette-place" id="roulette-place"></p>
+    </div>
+  </div>
 
   <script>
 /**
@@ -2715,13 +3194,29 @@ window.GAMES_DATA = [
         selectedEquipment: new Set(),
         equipmentMode: 'or',
         viewMode: 'card',
+        theme: 'default',
+        isPresenting: false,
+        presentSizeIndex: 1,
+        lastRandomGameId: null,
+        todayGameId: null,
         filteredGames: [],
         activeGameId: null,
         lastTriggerEl: null
       };
 
+      const PRESENT_SIZES = ['1.18rem', '1.38rem', '1.62rem', '1.88rem'];
+      const VALID_THEMES = ['default', 'warm', 'contrast', 'chalkboard'];
+
       // DOM elements
       const totalCountEl = document.getElementById('total-count');
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const todayPickBannerEl = document.getElementById('today-pick-banner');
+      const todayPickDateEl = document.getElementById('today-pick-date');
+      const todayPickTitleEl = document.getElementById('today-pick-title');
+      const todayPickPlaceEl = document.getElementById('today-pick-place');
+      const todayPickSummaryEl = document.getElementById('today-pick-summary');
+      const todayPickOpenBtn = document.getElementById('today-pick-open-btn');
+      const todayPickRandomBtn = document.getElementById('today-pick-random-btn');
       const searchInputEl = document.getElementById('search-input');
       const clearSearchBtn = document.getElementById('clear-search-btn');
       const placeFiltersEl = document.getElementById('place-filters');
@@ -2730,6 +3225,7 @@ window.GAMES_DATA = [
       const viewBtns = document.querySelectorAll('.view-btn');
       const resultCountEl = document.getElementById('result-count');
       const activeFilterSummaryEl = document.getElementById('active-filter-summary');
+      const randomPickBtn = document.getElementById('random-pick-btn');
       const copyFilterLinkBtn = document.getElementById('copy-filter-link-btn');
       const resetAllBtn = document.getElementById('reset-all-btn');
       const catalogContainerEl = document.getElementById('catalog-container');
@@ -2741,6 +3237,10 @@ window.GAMES_DATA = [
       const modalPositionTextEl = document.getElementById('modal-position-text');
       const modalPrevBtn = document.getElementById('modal-prev-btn');
       const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalPresentBtn = document.getElementById('modal-present-btn');
+      const presentSizeDownBtn = document.getElementById('present-size-down-btn');
+      const presentSizeUpBtn = document.getElementById('present-size-up-btn');
+      const presentFullscreenBtn = document.getElementById('present-fullscreen-btn');
       const modalCopyLinkBtn = document.getElementById('modal-copy-link-btn');
       const modalCopyLinkBtnBottom = document.getElementById('modal-copy-link-btn-bottom');
       const modalPrintBtn = document.getElementById('modal-print-btn');
@@ -2749,9 +3249,168 @@ window.GAMES_DATA = [
       const modalCloseBtnBottom = document.getElementById('modal-close-btn-bottom');
       const printSheetEl = document.getElementById('print-sheet');
       const toastNoticeEl = document.getElementById('toast-notice');
+      const rouletteOverlayEl = document.getElementById('roulette-overlay');
+      const rouletteEyebrowEl = document.getElementById('roulette-eyebrow');
+      const rouletteNameEl = document.getElementById('roulette-name');
+      const roulettePlaceEl = document.getElementById('roulette-place');
 
       const BASE_TITLE = document.title;
       let toastTimer = null;
+      let rouletteTimer = null;
+
+      function safeStorageGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeStorageSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Ignore storage errors in private/restricted contexts
+        }
+      }
+
+      function applyTheme(themeId, persist) {
+        const next = VALID_THEMES.includes(themeId) ? themeId : 'default';
+        state.theme = next;
+        if (next === 'default') {
+          document.documentElement.removeAttribute('data-theme');
+        } else {
+          document.documentElement.setAttribute('data-theme', next);
+        }
+        themeBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-theme') === next;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (persist) {
+          safeStorageSet('play_pe_theme', next);
+        }
+      }
+
+      function applyPresentFontSize() {
+        const idx = Math.max(0, Math.min(PRESENT_SIZES.length - 1, state.presentSizeIndex));
+        state.presentSizeIndex = idx;
+        modalBackdropEl.style.setProperty('--present-font-size', PRESENT_SIZES[idx]);
+        presentSizeDownBtn.disabled = idx <= 0;
+        presentSizeUpBtn.disabled = idx >= PRESENT_SIZES.length - 1;
+        safeStorageSet('play_pe_present_size', String(idx));
+      }
+
+      function updateFullscreenButtonLabel() {
+        if (!presentFullscreenBtn) return;
+        const isFs = Boolean(document.fullscreenElement);
+        presentFullscreenBtn.textContent = isFs ? '창 모드' : '전체화면';
+      }
+
+      function setPresentationMode(enabled) {
+        state.isPresenting = Boolean(enabled);
+        modalBackdropEl.classList.toggle('is-presenting', state.isPresenting);
+        modalPresentBtn.classList.toggle('btn-present-active', state.isPresenting);
+        modalPresentBtn.setAttribute('aria-pressed', state.isPresenting ? 'true' : 'false');
+        modalPresentBtn.textContent = state.isPresenting ? '발표 종료' : '발표 모드';
+
+        if (state.isPresenting) {
+          applyPresentFontSize();
+        } else if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+          document.exitFullscreen().catch(function () {});
+        }
+        updateFullscreenButtonLabel();
+      }
+
+      function getTodayPickGame() {
+        if (GAMES_DATA.length === 0) return null;
+        const now = new Date();
+        const seedStr =
+          now.getFullYear() + '-' +
+          String(now.getMonth() + 1).padStart(2, '0') + '-' +
+          String(now.getDate()).padStart(2, '0');
+        let hash = 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) | 0;
+        }
+        const index = Math.abs(hash) % GAMES_DATA.length;
+        return GAMES_DATA[index];
+      }
+
+      function renderTodayPick() {
+        const game = getTodayPickGame();
+        if (!game) {
+          if (todayPickBannerEl) todayPickBannerEl.hidden = true;
+          return;
+        }
+        state.todayGameId = game.id;
+        const now = new Date();
+        const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+        todayPickDateEl.textContent =
+          (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + weekdays[now.getDay()] + ')';
+        todayPickTitleEl.textContent = game.title;
+        todayPickPlaceEl.innerHTML = renderPlaceBadge(game);
+        todayPickSummaryEl.textContent = game.summary;
+      }
+
+      function pickRandomGame(triggerEl) {
+        const pool = state.filteredGames.length > 0 ? state.filteredGames : GAMES_DATA;
+        if (pool.length === 0) {
+          showToast('조건에 맞는 활동이 없습니다.');
+          return;
+        }
+        if (pool.length === 1) {
+          state.lastRandomGameId = pool[0].id;
+          openDetailModal(pool[0].id, triggerEl);
+          showToast('조건에 맞는 유일한 활동 "' + pool[0].title + '"을 열었습니다.');
+          return;
+        }
+
+        const candidates = pool.filter(function (g) {
+          return g.id !== state.lastRandomGameId;
+        });
+        const pickPool = candidates.length > 0 ? candidates : pool;
+        const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+        state.lastRandomGameId = chosen.id;
+
+        if (rouletteTimer) {
+          clearInterval(rouletteTimer);
+          rouletteTimer = null;
+        }
+
+        const scopeLabel = hasActiveFilters()
+          ? '적용된 조건 (' + pool.length + '개) 중에서 고르는 중...'
+          : '전체 활동 (' + pool.length + '개) 중에서 고르는 중...';
+        rouletteEyebrowEl.textContent = scopeLabel;
+        rouletteOverlayEl.classList.add('is-open');
+        rouletteOverlayEl.setAttribute('aria-hidden', 'false');
+
+        let ticks = 0;
+        const maxTicks = 8;
+        rouletteNameEl.textContent = pool[Math.floor(Math.random() * pool.length)].title;
+        roulettePlaceEl.textContent = '';
+
+        rouletteTimer = setInterval(function () {
+          ticks++;
+          if (ticks < maxTicks) {
+            const sample = pool[Math.floor(Math.random() * pool.length)];
+            rouletteNameEl.textContent = sample.title;
+            roulettePlaceEl.textContent = sample.placeLabel;
+          } else {
+            clearInterval(rouletteTimer);
+            rouletteTimer = null;
+            rouletteEyebrowEl.textContent = '오늘의 선택!';
+            rouletteNameEl.textContent = chosen.title;
+            roulettePlaceEl.textContent = chosen.placeLabel;
+            setTimeout(function () {
+              rouletteOverlayEl.classList.remove('is-open');
+              rouletteOverlayEl.setAttribute('aria-hidden', 'true');
+              openDetailModal(chosen.id, triggerEl);
+              showToast('랜덤 추천: "' + chosen.title + '"');
+            }, 340);
+          }
+        }, 65);
+      }
 
       function getCleanBaseUrl() {
         return window.location.href.split('#')[0].split('?')[0];
@@ -3085,6 +3744,8 @@ window.GAMES_DATA = [
         resultCountEl.textContent = '검색 결과 ' + state.filteredGames.length + '개';
         activeFilterSummaryEl.textContent = parts.length > 0 ? '적용 조건 — ' + parts.join(' / ') : '전체 활동을 표시하고 있습니다.';
         const filtersActive = hasActiveFilters();
+        randomPickBtn.disabled = state.filteredGames.length === 0;
+        randomPickBtn.textContent = filtersActive ? '조건 내 랜덤 뽑기' : '랜덤 뽑기';
         copyFilterLinkBtn.hidden = !filtersActive;
         resetAllBtn.hidden = !filtersActive;
         clearSearchBtn.disabled = state.keyword.length === 0;
@@ -3256,6 +3917,7 @@ window.GAMES_DATA = [
         }).join('');
 
         modalBodyEl.innerHTML =
+          '<p class="present-hint-bar">발표 모드 · 진행 방법이나 안전 수칙 항목을 클릭하면 해당 줄이 강조됩니다. (단축키: ←/→ 이동 · P 발표 전환 · ESC 닫기)</p>' +
           '<p class="modal-summary">' + escapeHtml(game.summary) + '</p>' +
           '<table class="detail-table">' +
             '<tbody>' +
@@ -3324,6 +3986,9 @@ window.GAMES_DATA = [
       }
 
       function closeDetailModal() {
+        if (state.isPresenting) {
+          setPresentationMode(false);
+        }
         modalBackdropEl.classList.remove('is-open');
         modalBackdropEl.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('has-active-detail');
@@ -3370,6 +4035,26 @@ window.GAMES_DATA = [
       }
 
       // Event bindings
+      themeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTheme(btn.getAttribute('data-theme'), true);
+        });
+      });
+
+      todayPickOpenBtn.addEventListener('click', function () {
+        if (state.todayGameId) {
+          openDetailModal(state.todayGameId, todayPickOpenBtn);
+        }
+      });
+
+      todayPickRandomBtn.addEventListener('click', function () {
+        pickRandomGame(todayPickRandomBtn);
+      });
+
+      randomPickBtn.addEventListener('click', function () {
+        pickRandomGame(randomPickBtn);
+      });
+
       searchInputEl.addEventListener('input', function (event) {
         state.keyword = event.target.value;
         renderCatalog();
@@ -3463,6 +4148,44 @@ window.GAMES_DATA = [
         handleCopyLink(url, btn, label);
       }
 
+      modalPresentBtn.addEventListener('click', function () {
+        setPresentationMode(!state.isPresenting);
+      });
+      presentSizeDownBtn.addEventListener('click', function () {
+        state.presentSizeIndex = Math.max(0, state.presentSizeIndex - 1);
+        applyPresentFontSize();
+      });
+      presentSizeUpBtn.addEventListener('click', function () {
+        state.presentSizeIndex = Math.min(PRESENT_SIZES.length - 1, state.presentSizeIndex + 1);
+        applyPresentFontSize();
+      });
+      presentFullscreenBtn.addEventListener('click', function () {
+        if (document.fullscreenElement) {
+          if (typeof document.exitFullscreen === 'function') {
+            document.exitFullscreen().catch(function () {});
+          }
+        } else if (typeof modalBackdropEl.requestFullscreen === 'function') {
+          modalBackdropEl.requestFullscreen().catch(function () {
+            showToast('이 브라우저에서는 전체화면 전환이 제한되어 있습니다.');
+          });
+        }
+      });
+      document.addEventListener('fullscreenchange', updateFullscreenButtonLabel);
+
+      modalBodyEl.addEventListener('click', function (event) {
+        if (!state.isPresenting) return;
+        if (event.target.closest('a')) return;
+        const li = event.target.closest('.detail-list li');
+        if (!li) return;
+        const alreadyFocused = li.classList.contains('is-step-focused');
+        modalBodyEl.querySelectorAll('.detail-list li.is-step-focused').forEach(function (el) {
+          el.classList.remove('is-step-focused');
+        });
+        if (!alreadyFocused) {
+          li.classList.add('is-step-focused');
+        }
+      });
+
       modalCopyLinkBtn.addEventListener('click', function () {
         triggerCopyGameLink(modalCopyLinkBtn);
       });
@@ -3489,7 +4212,13 @@ window.GAMES_DATA = [
       document.addEventListener('keydown', function (event) {
         if (!state.activeGameId) return;
         if (event.key === 'Escape') {
-          closeDetailModal();
+          if (state.isPresenting) {
+            setPresentationMode(false);
+          } else {
+            closeDetailModal();
+          }
+        } else if ((event.key === 'p' || event.key === 'P') && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          setPresentationMode(!state.isPresenting);
         } else if (event.key === 'ArrowLeft') {
           navigateModal(-1);
         } else if (event.key === 'ArrowRight') {
@@ -3498,8 +4227,18 @@ window.GAMES_DATA = [
       });
 
       // Initialize
+      const savedTheme = safeStorageGet('play_pe_theme');
+      if (savedTheme) {
+        applyTheme(savedTheme, false);
+      }
+      const savedPresentSize = Number(safeStorageGet('play_pe_present_size'));
+      if (!isNaN(savedPresentSize) && savedPresentSize >= 0 && savedPresentSize < PRESENT_SIZES.length) {
+        state.presentSizeIndex = savedPresentSize;
+      }
+
       const initialGameId = applyStateFromUrl();
       totalCountEl.textContent = String(GAMES_DATA.length);
+      renderTodayPick();
       buildFilterButtons();
       renderCatalog();
       if (initialGameId) {
