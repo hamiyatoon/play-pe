@@ -4231,9 +4231,12 @@ window.GAMES_DATA = [
       if (savedTheme) {
         applyTheme(savedTheme, false);
       }
-      const savedPresentSize = Number(safeStorageGet('play_pe_present_size'));
-      if (!isNaN(savedPresentSize) && savedPresentSize >= 0 && savedPresentSize < PRESENT_SIZES.length) {
-        state.presentSizeIndex = savedPresentSize;
+      const rawPresentSize = safeStorageGet('play_pe_present_size');
+      if (rawPresentSize !== null) {
+        const savedPresentSize = Number(rawPresentSize);
+        if (!isNaN(savedPresentSize) && savedPresentSize >= 0 && savedPresentSize < PRESENT_SIZES.length) {
+          state.presentSizeIndex = savedPresentSize;
+        }
       }
 
       const initialGameId = applyStateFromUrl();
