@@ -840,17 +840,11 @@
 
     .game-card-footer {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       font-size: 0.88rem;
       color: var(--accent);
       font-weight: 700;
-    }
-
-    .game-card-footer-note {
-      font-weight: 400;
-      color: var(--text-muted);
-      font-size: 0.83rem;
     }
 
     /* Table View */
@@ -3965,8 +3959,7 @@ window.GAMES_DATA = [
                 '</tbody>' +
               '</table>' +
               '<div class="game-card-footer">' +
-                '<span class="game-card-footer-note">진행 ' + game.steps.length + '단계 · 안전 수칙 ' + game.safety.length + '항목</span>' +
-                '<span>상세 표 보기</span>' +
+                '<span>자세히 →</span>' +
               '</div>' +
             '</article>'
           );
