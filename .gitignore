@@ -1,5 +1,6 @@
-# 원본 HWPX/PDF 및 로컬 보조 파일 제외 (단일 index.html만 GitHub에 업로드)
+# 원본 HWPX/XLSX/PDF 및 로컬 보조 파일 제외 (단일 index.html만 GitHub에 업로드)
 *.hwpx
+*.xlsx
 *.pdf
 games-data.js
 gas-index.html
