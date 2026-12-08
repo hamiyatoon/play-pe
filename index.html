@@ -1528,10 +1528,10 @@
       }
     }
 
-    /* Print Styles: A4 Single-Page Clean Layout */
+    /* Print Styles: A4 Single-Page Minimal Layout (HWPX 자료집 동일 스타일) */
     @page {
       size: A4 portrait;
-      margin: 12mm 14mm;
+      margin: 16mm 18mm;
     }
 
     @media print {
@@ -1541,7 +1541,7 @@
         color: #111111 !important;
         font-family: var(--font-main);
         font-size: 10pt;
-        line-height: 1.46;
+        line-height: 1.5;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -1574,110 +1574,117 @@
         display: none !important;
       }
 
-      .print-sheet-header {
-        border-bottom: 2px solid #111111;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 12px;
-      }
-
       .print-sheet-eyebrow {
-        margin: 0 0 3px;
-        font-size: 9pt;
-        font-weight: 700;
-        color: #444444;
+        margin: 0 0 6px;
+        text-align: right;
+        font-size: 8.5pt;
+        font-weight: 400;
+        color: #555555;
       }
 
       .print-sheet-title {
-        margin: 0;
-        font-size: 20pt;
-        line-height: 1.2;
+        margin: 0 0 12px;
+        font-size: 16pt;
+        line-height: 1.3;
         font-weight: 700;
         color: #111111;
       }
 
-      .print-sheet-place {
-        font-size: 10pt;
-        font-weight: 700;
-        border: 1px solid #333333;
-        padding: 3px 10px;
-        white-space: nowrap;
-      }
-
-      .print-sheet-summary {
-        margin: 0 0 12px;
-        padding: 8px 12px;
-        background: #f4f5f6 !important;
-        border-left: 3px solid #222222;
-        font-size: 10pt;
-        color: #222222;
-      }
-
-      .print-table {
+      .print-info-table,
+      .print-qr-table,
+      .print-container-box {
         width: 100%;
         border-collapse: collapse;
-        border: 1.5px solid #222222;
+        border: 1px solid #333333;
         margin-bottom: 12px;
         table-layout: fixed;
       }
 
-      .print-table tr {
+      .print-info-table tr,
+      .print-qr-table tr,
+      .print-container-box tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
-      .print-table th,
-      .print-table td {
+      .print-info-table th,
+      .print-info-table td,
+      .print-qr-table td,
+      .print-container-box th,
+      .print-container-box td {
         border: 1px solid #555555;
         padding: 7px 10px;
         vertical-align: top;
         text-align: left;
         word-break: keep-all;
         overflow-wrap: break-word;
-      }
-
-      .print-table th {
-        width: 18%;
-        background: #eef0f2 !important;
-        font-weight: 700;
-        color: #111111;
         font-size: 9.8pt;
-      }
-
-      .print-table td {
-        width: 82%;
-        font-size: 9.6pt;
         color: #111111;
       }
 
-      .print-meta-grid {
-        width: 100%;
-        border-collapse: collapse;
-        border: 1.5px solid #222222;
-        margin-bottom: 10px;
-        table-layout: fixed;
-      }
-
-      .print-meta-grid th,
-      .print-meta-grid td {
-        border: 1px solid #555555;
-        padding: 7px 10px;
-        text-align: left;
-        vertical-align: middle;
-        font-size: 10pt;
-      }
-
-      .print-meta-grid th {
-        width: 16%;
-        background: #eef0f2 !important;
+      .print-info-table th {
+        width: 20%;
+        background: #f2f2f2 !important;
         font-weight: 700;
       }
 
-      .print-meta-grid td {
-        width: 34%;
+      .print-info-table td {
+        width: 80%;
+      }
+
+      .print-qr-info-cell {
+        width: 78%;
+        vertical-align: middle !important;
+      }
+
+      .print-qr-info-line {
+        margin: 0 0 4px;
+        line-height: 1.48;
+      }
+
+      .print-qr-info-line:last-child {
+        margin-bottom: 0;
+      }
+
+      .print-qr-info-label {
+        font-weight: 700;
+        margin-right: 8px;
+      }
+
+      .print-qr-info-url {
+        word-break: break-all;
+      }
+
+      .print-qr-code-cell {
+        width: 22%;
+        text-align: center !important;
+        vertical-align: middle !important;
+        background: #ffffff !important;
+        padding: 8px 6px !important;
+      }
+
+      .print-qr-code-cell img {
+        display: block;
+        width: 22mm;
+        height: 22mm;
+        margin: 0 auto 4px;
+      }
+
+      .print-qr-caption {
+        font-size: 8.2pt;
+        color: #333333;
+        line-height: 1.2;
+      }
+
+      .print-container-box th {
+        background: #f2f2f2 !important;
+        font-weight: 700;
+        font-size: 10pt;
+        padding: 6px 10px;
+      }
+
+      .print-container-box td {
+        padding: 9px 12px;
       }
 
       .print-list {
@@ -1686,7 +1693,7 @@
       }
 
       .print-list li {
-        margin-bottom: 3.5px;
+        margin-bottom: 4px;
       }
 
       .print-list li:last-child {
@@ -1699,57 +1706,10 @@
         word-break: break-all;
       }
 
-      .print-equip-inline {
-        margin-top: 5px;
-        font-size: 9.2pt;
-        color: #333333;
-      }
-
-      .print-safety-box {
-        background: #fafafa !important;
-      }
-
-      .print-video-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .print-video-info {
-        font-size: 9pt;
-        line-height: 1.45;
-      }
-
-      .print-video-url {
-        font-weight: 700;
-        word-break: break-all;
-      }
-
-      .print-video-hint {
-        margin-top: 2px;
-        font-size: 8.2pt;
-        color: #444444;
-      }
-
-      .print-video-qr {
-        flex-shrink: 0;
-        padding: 3px;
-        border: 1px solid #cccccc;
-        background: #ffffff;
-        line-height: 0;
-      }
-
-      .print-video-qr img {
-        display: block;
-        width: 22mm;
-        height: 22mm;
-      }
-
       .print-sheet-footer {
         margin-top: 10px;
         padding-top: 6px;
-        border-top: 1px solid #888888;
+        border-top: 1px solid #999999;
         display: flex;
         justify-content: space-between;
         font-size: 8.5pt;
@@ -1969,7 +1929,7 @@ window.GAMES_DATA = [
       '물린디는 모기에 물린 사람을 터치해 살려줍니다.',
       '모기가 숨이 다해 나팔을 불지 못하면 반대로 사람들이 모기를 잡으러 쫓아갑니다.',
       '모기가 잡히지 않고 교실 문 밖으로 도망가면 모기의 승리, 모기가 잡히면 사람 모둠이 승리합니다.',
-      '[변형 게임] 모기 모둠전: 모든 모기가 잡힐 때까지 게임을 반복하여 최종적으로 잡은 사람 수만큼 점수를 획득합니다.'
+      '[변형 규칙] 모기 모둠전: 모든 모기가 잡힐 때까지 게임을 반복하여 최종적으로 잡은 사람 수만큼 점수를 획득합니다.'
     ],
     safety: [
       '교실 책상 사이와 출입문 주변을 이동할 때 서로 부딪히지 않도록 시야를 확보합니다.',
@@ -2169,7 +2129,7 @@ window.GAMES_DATA = [
       '게임이 시작되면 좀비들은 "으 어 어" 소리를 내며 실제 좀비처럼 천천히 걸어서 이동하며 생존자를 쫓습니다.',
       '생존자는 뛰어서 도망칠 수 있으며, 좀비에게 터치당하면 감염되어 새로운 좀비로 변합니다.',
       '새롭게 좀비가 된 학생도 기존 좀비들과 마찬가지로 "으 어 어" 소리를 내며 천천히 걸어 다니며 남은 생존자들을 쫓습니다.',
-      '[핵심 규칙] 게임이 진행될수록 좀비의 수가 많아지면 이동 속도는 다 같이 더 천천히 하되, 떼창으로 내는 "으 어 어" 소리는 점점 더 크게 내어 분위기를 살립니다.',
+      '게임이 진행될수록 좀비의 수가 많아지면 이동 속도는 다 같이 더 천천히 하되, 떼창으로 내는 "으 어 어" 소리는 점점 더 크게 내어 분위기를 살립니다.',
       '마지막 생존자까지 모두 좀비에게 잡혀 전원이 좀비가 되면 게임이 종료됩니다.'
     ],
     safety: [
@@ -2373,7 +2333,7 @@ window.GAMES_DATA = [
       '자신의 구역 출발 위치로 돌아와서 뒤를 돈 상태로 대기합니다.',
       '선생님의 출발 신호가 떨어지면 뒤를 돌아 자신의 구역에 있는 원마커를 1번부터 10번까지 순서대로 찾아 밟아 나갑니다.',
       '10번 원마커까지 모두 밟은 후 가장 먼저 처음 출발 위치로 되돌아온 학생이 승리합니다.',
-      '[규칙 변형] 3~4명 모둠별 릴레이 대결로 진행해 마지막 주자가 가장 먼저 들어온 모둠이 승리합니다.',
+      '[변형 규칙] 3~4명 모둠별 릴레이 대결로 진행해 마지막 주자가 가장 먼저 들어온 모둠이 승리합니다.',
       '[도구 추가] 앞 주자가 접시콘을 놓으면 뒷 주자가 접시콘을 모아오는 방식으로 난이도를 높일 수 있습니다.'
     ],
     safety: [
@@ -2414,7 +2374,7 @@ window.GAMES_DATA = [
     activityLevel: '중간',
     summary: '네 방향 출발선에서 중앙을 향해 훌라후프를 굴려 안쪽에 들어온 원마커를 수확하는 릴레이 놀이입니다.',
     equipmentTags: ['원마커', '훌라후프', '접시콘', '금화'],
-    materials: '원마커, 훌라후프 (도구 변경 시: 접시콘, 모형 금화)',
+    materials: '원마커, 훌라후프 (도구 변형 시: 접시콘, 모형 금화)',
     participants: '학급 전체 (4~5명씩 4개 모둠 릴레이)',
     steps: [
       '경기장 중앙에 원마커를 무작위로 흩어 놓고, 4~5명씩 한 모둠을 구성해 중앙을 둘러싸는 네 방향(동·서·남·북) 출발선에 일렬로 서서 릴레이 대형으로 준비합니다. (각 출발선과 중앙 구역 사이 거리는 2m 이상 띄우기)',
@@ -2422,7 +2382,7 @@ window.GAMES_DATA = [
       '굴러간 훌라후프가 바닥에 완전히 쓰러졌을 때, 훌라후프 안쪽에 들어와 있는 원마커를 모두 챙기고 훌라후프와 함께 모둠으로 돌아와 다음 주자에게 건네줍니다. (후프에 걸친 원마커는 인정하지 않음)',
       '만약 훌라후프 안에 원마커가 하나도 없다면 훌라후프만 주워 돌아와 다음 주자에게 건네줍니다.',
       '3분의 제한 시간 동안 릴레이를 이어 가며, 게임 종료 후 모은 원마커 개수를 세어 가장 많은 모둠이 승리합니다.',
-      '[도구 변경] 원마커 대신 접시콘이나 모형 금화를 바닥에 흩어 놓고 진행할 수 있습니다.'
+      '[도구 변형] 원마커 대신 접시콘이나 모형 금화를 바닥에 흩어 놓고 진행할 수 있습니다.'
     ],
     safety: [
       '훌라후프를 공중으로 던지지 않고 반드시 바닥으로 굴려 보냅니다.',
@@ -2968,7 +2928,7 @@ window.GAMES_DATA = [
       '자신의 발 앞에 공이 굴러오면 상대방이 앉은 의자 밑(골대)을 향해 공을 찹니다.',
       '공이 자신의 의자 밑으로 들어가면 패배합니다.',
       '이전 게임에서 패배한 사람(골을 먹은 사람)이 공을 가지고 다음 판을 시작합니다.',
-      '[변형 게임] 학생들이 활동에 익숙해지면 난이도를 올리기 위해 공을 하나 더 추가합니다.'
+      '[변형 규칙] 학생들이 활동에 익숙해지면 난이도를 올리기 위해 공을 하나 더 추가합니다.'
     ],
     safety: [
       '의자에 안정적으로 앉은 상태에서 발을 사용하며, 공이 얼굴 쪽으로 뜨지 않도록 바닥으로 낮게 찹니다.',
@@ -4192,81 +4152,73 @@ window.GAMES_DATA = [
         }
       }
 
+      function formatPrintStepText(step) {
+        const html = formatStepText(step);
+        return html.replace(/^(\[[^\]]+\]|\([^)]+\))\s*/, '<strong>$1</strong> ');
+      }
+
       function renderPrintSheet(game) {
+        const gameIdx = GAMES_DATA.findIndex(function (item) {
+          return item.id === game.id;
+        });
+        const numLabel = gameIdx >= 0 ? String(gameIdx + 1).padStart(2, '0') : '';
+        const titleHeading = (numLabel ? '[' + numLabel + '] ' : '') + game.title;
+
         const stepsHtml = game.steps.map(function (step) {
-          return '<li>' + formatStepText(step) + '</li>';
+          return '<li>' + formatPrintStepText(step) + '</li>';
         }).join('');
 
         const safetyHtml = game.safety.map(function (rule) {
           return '<li>' + escapeHtml(rule) + '</li>';
         }).join('');
 
+        const placeActivity = escapeHtml(game.placeLabel) +
+          (game.activityLevel ? '  |  활동량: ' + escapeHtml(game.activityLevel) : '');
+        const materialsText = escapeHtml(game.materials || '-');
+        const creditText = escapeHtml(game.credit || '-');
+
+        const infoHtml = game.videoUrl
+          ? '<table class="print-qr-table">' +
+              '<tbody>' +
+                '<tr>' +
+                  '<td class="print-qr-info-cell">' +
+                    '<p class="print-qr-info-line"><span class="print-qr-info-label">장소 / 활동량</span>' + placeActivity + '</p>' +
+                    '<p class="print-qr-info-line"><span class="print-qr-info-label">준비물</span>' + materialsText + '</p>' +
+                    '<p class="print-qr-info-line"><span class="print-qr-info-label">출처</span>' + creditText + '</p>' +
+                    '<p class="print-qr-info-line"><span class="print-qr-info-label">참고 영상</span><span class="print-qr-info-url">' + escapeHtml(game.videoUrl) + '</span></p>' +
+                  '</td>' +
+                  '<td class="print-qr-code-cell">' +
+                    '<img src="' + buildQrImageUrl(game.videoUrl, 240) + '" alt="참고 영상 QR 코드" loading="eager" onerror="this.style.display=\'none\'">' +
+                    '<div class="print-qr-caption">참고 영상 QR</div>' +
+                  '</td>' +
+                '</tr>' +
+              '</tbody>' +
+            '</table>'
+          : '<table class="print-info-table">' +
+              '<tbody>' +
+                '<tr><th>장소 / 활동량</th><td>' + placeActivity + '</td></tr>' +
+                '<tr><th>준비물</th><td>' + materialsText + '</td></tr>' +
+                '<tr><th>출처</th><td>' + creditText + '</td></tr>' +
+              '</tbody>' +
+            '</table>';
+
         printSheetEl.innerHTML =
-          '<header class="print-sheet-header">' +
-            '<div>' +
-              '<p class="print-sheet-eyebrow">선행쌤의 요리조리 놀이체육 활동 안내서</p>' +
-              '<h1 class="print-sheet-title">' + escapeHtml(game.title) + '</h1>' +
-            '</div>' +
-            '<div class="print-sheet-place">장소: ' + escapeHtml(game.placeLabel) + '</div>' +
-          '</header>' +
-          '<p class="print-sheet-summary">' + escapeHtml(game.summary) + '</p>' +
-          '<table class="print-meta-grid">' +
+          '<p class="print-sheet-eyebrow">선행쌤의 요리조리 놀이체육  |  현장 인쇄용 활동 카드</p>' +
+          '<h1 class="print-sheet-title">' + escapeHtml(titleHeading) + '</h1>' +
+          infoHtml +
+          '<table class="print-container-box">' +
             '<tbody>' +
-              '<tr>' +
-                '<th>활동명</th>' +
-                '<td><strong>' + escapeHtml(game.title) + '</strong></td>' +
-                '<th>장소</th>' +
-                '<td>' + escapeHtml(game.placeLabel) + (game.activityLevel ? ' · 활동량 ' + escapeHtml(game.activityLevel) : '') + '</td>' +
-              '</tr>' +
-              '<tr>' +
-                '<th>추천 인원</th>' +
-                '<td>' + escapeHtml(game.participants) + '</td>' +
-                '<th>주요 교구</th>' +
-                '<td>' + escapeHtml(game.equipmentTags.join(', ')) + '</td>' +
-              '</tr>' +
-            '</tbody>' +
-          '</table>' +
-          '<table class="print-table">' +
-            '<tbody>' +
-              '<tr>' +
-                '<th>준비물</th>' +
-                '<td>' + escapeHtml(game.materials) + '</td>' +
-              '</tr>' +
-              '<tr>' +
-                '<th>진행 방법</th>' +
-                '<td><ol class="print-list">' + stepsHtml + '</ol></td>' +
-              '</tr>' +
-              '<tr>' +
-                '<th>안전 수칙</th>' +
-                '<td class="print-safety-box"><ul class="print-list">' + safetyHtml + '</ul></td>' +
-              '</tr>' +
-              (game.credit
-                ? '<tr>' +
-                    '<th>출처</th>' +
-                    '<td>' + escapeHtml(game.credit) + '</td>' +
-                  '</tr>'
-                : '') +
-              (game.videoUrl
-                ? '<tr>' +
-                    '<th>참고 영상</th>' +
-                    '<td>' +
-                      '<div class="print-video-wrap">' +
-                        '<div class="print-video-info">' +
-                          '<div class="print-video-url">' + escapeHtml(game.videoUrl) + '</div>' +
-                          '<div class="print-video-hint">스마트폰으로 오른쪽 QR 코드를 스캔하면 참고 영상을 바로 볼 수 있습니다.</div>' +
-                        '</div>' +
-                        '<div class="print-video-qr">' +
-                          '<img src="' + buildQrImageUrl(game.videoUrl, 240) + '" alt="참고 영상 QR 코드" loading="eager" onerror="this.parentElement.style.display=\'none\'">' +
-                        '</div>' +
-                      '</div>' +
-                    '</td>' +
-                  '</tr>'
+              '<tr><th>□ 활동 방법</th></tr>' +
+              '<tr><td><ol class="print-list">' + stepsHtml + '</ol></td></tr>' +
+              (safetyHtml
+                ? '<tr><th>※ 안전 · 유의사항</th></tr>' +
+                  '<tr><td><ul class="print-list">' + safetyHtml + '</ul></td></tr>'
                 : '') +
             '</tbody>' +
           '</table>' +
           '<footer class="print-sheet-footer">' +
             '<span>선행쌤의 요리조리 놀이체육</span>' +
-            '<span>활동 전 준비운동 및 공간 안전 점검을 실시해 주세요.</span>' +
+            '<span>전주송원초 교사 이선행</span>' +
           '</footer>';
       }
 
